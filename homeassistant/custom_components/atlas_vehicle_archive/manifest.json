@@ -1,0 +1,8 @@
+{
+  "domain": "atlas_vehicle_archive",
+  "name": "Home Atlas Vehicle Archive",
+  "version": "1.0.0",
+  "dependencies": ["http"],
+  "integration_type": "service",
+  "iot_class": "local_polling"
+}

@@ -1,0 +1,38 @@
+# Secrets & credentials
+secrets.yaml
+**/secrets.yaml
+atlas_wan_credentials.json
+**/atlas_wan_credentials.json
+ha_token.txt
+.storage/
+*.key
+*.pem
+.env
+
+# Home Assistant runtime & databases
+home-assistant_v2.db*
+home-assistant.log*
+.ha_run.lock
+.cache/
+.cloud/
+tts/
+deps/
+backups/
+www/community/
+
+# Personal runtime data & binaries
+frp/frpc
+frp/frpc.toml
+frp/frpc.log
+frp/.frpc.toml.sha256
+homeassistant/www/home-atlas/energy/ledger.json
+**/teslamate_data.json
+
+# Editor / OS / Python / Backups
+.DS_Store
+__pycache__/
+*.py[cod]
+*.bak
+*.bak.*
+*.bak_*
+.esphome/

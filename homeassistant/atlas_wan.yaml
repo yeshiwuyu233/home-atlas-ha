@@ -1,0 +1,18 @@
+- sensor:
+    name: Atlas Router WAN
+    unique_id: atlas_router_wan_tl_r5009pe_ac
+    command: 'python3 /config/atlas_wan.py'
+    command_timeout: 18
+    scan_interval: 20
+    value_template: '{{ value_json.status }}'
+    json_attributes:
+      - download
+      - upload
+      - phone_online
+      - phone_active
+      - phone_speed_kbps
+      - phone_idle_minutes
+      - phone_ip
+      - printer_online
+      - printer_rssi
+      - printer_ssid

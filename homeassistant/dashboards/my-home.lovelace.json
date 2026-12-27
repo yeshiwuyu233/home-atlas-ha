@@ -1,0 +1,1791 @@
+{
+  "views": [
+    {
+      "title": "我的家",
+      "path": "home",
+      "icon": "mdi:home-variant",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:home-floorplan",
+          "image": "/local/floorplan/home-1507x1044.png",
+          "night_image": "/local/floorplan/home-1507x1044.png",
+          "no_lights": true,
+          "fit_screen": true,
+          "weather": "weather.example_city",
+          "media": "media_player.bravia_kd_65x7500f",
+          "vehicle_path": "/my-home/tesla",
+          "energy_path": "/my-home/energy",
+          "month_energy": "sensor.99_00000000000000000000000000000000_02_osg_uc_0000000000_002_0001_current_month_usage",
+          "day_energy": "sensor.99_00000000000000000000000000000000_02_osg_uc_0000000000_002_0001_previous_daily_usage",
+          "zones": [
+            {
+              "id": "ke_ting",
+              "name": "客厅",
+              "icon": "television",
+              "points": "803,448 1180,448 1180,741 803,741",
+              "pin": [
+                65.3,
+                67.7
+              ],
+              "lights": [],
+              "sensors": [],
+              "page": "/my-home/media",
+              "devices": [
+                {
+                  "card_type": "tv",
+                  "path": "/my-home/media"
+                },
+                {
+                  "card_type": "printer",
+                  "path": "/my-home/printer"
+                },
+                {
+                  "card_type": "energy",
+                  "path": "/my-home/energy"
+                }
+              ]
+            },
+            {
+              "id": "vacuum",
+              "name": "清洁区",
+              "icon": "robot-vacuum",
+              "points": "260,528 536,528 536,725 260,725",
+              "pin": [
+                19.36,
+                48.72
+              ],
+              "lights": [],
+              "sensors": [],
+              "page": "/my-home/vacuum",
+              "devices": [
+                {
+                  "card_type": "vacuum",
+                  "path": "/my-home/vacuum"
+                }
+              ]
+            },
+            {
+              "id": "bedroom",
+              "name": "书房",
+              "icon": "speaker",
+              "points": "305,274 344,274 344,232 477,232 477,429 305,429",
+              "pin": [
+                29.44,
+                26.26
+              ],
+              "lights": [],
+              "sensors": [],
+              "page": "/my-home/homepod",
+              "devices": [
+                {
+                  "card_type": "homepod",
+                  "path": "/my-home/homepod"
+                },
+                {
+                  "card_type": "mining",
+                  "path": "/my-home/mining"
+                }
+              ],
+              "mining_card": true
+            },
+            {
+              "id": "network",
+              "name": "网络中心",
+              "icon": "router-wireless",
+              "points": "676,424 794,424 794,489 751,489 751,544 675,544",
+              "pin": [
+                48.59,
+                42.87
+              ],
+              "lights": [],
+              "sensors": [],
+              "page": "/my-home/network",
+              "devices": [
+                {
+                  "card_type": "router",
+                  "path": "/my-home/network"
+                }
+              ]
+            },
+            {
+              "id": "security",
+              "name": "电梯口安防",
+              "icon": "cctv",
+              "points": "468,838 543,838 543,916 468,916",
+              "pin": [
+                47.77,
+                81.97
+              ],
+              "lights": [],
+              "sensors": [],
+              "page": "/my-home/security",
+              "devices": [
+                {
+                  "card_type": "cctv",
+                  "path": "/my-home/security"
+                }
+              ]
+            }
+          ],
+          "force_night": true,
+          "hide_labels": true,
+          "image_width": 1507,
+          "image_height": 1044,
+          "curtains": [
+            {
+              "id": "curtain_master",
+              "name": "主卧窗帘",
+              "room": "主卧",
+              "subtitle": "Dooya 杜亚 · 02",
+              "entity": "cover.dooya_curtain_02_du_ya_chuang_lian_02",
+              "pin": [
+                70.39,
+                23.18
+              ]
+            },
+            {
+              "id": "curtain_second",
+              "name": "次卧窗帘",
+              "room": "次卧",
+              "subtitle": "Dooya 杜亚 · 01",
+              "entity": "cover.dooya_curtain_01_du_ya_chuang_lian",
+              "pin": [
+                72.15,
+                83.52
+              ]
+            },
+            {
+              "id": "curtain_living",
+              "name": "客厅窗帘",
+              "room": "客厅",
+              "subtitle": "Dooya 杜亚 · 03",
+              "entity": "cover.dooya_curtain_03_du_ya_chuang_lian_03",
+              "pin": [
+                78.5,
+                57.8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "天气",
+      "path": "weather",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "weather"
+        }
+      ]
+    },
+    {
+      "title": "清洁",
+      "path": "vacuum",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "vacuum"
+        }
+      ]
+    },
+    {
+      "title": "安防",
+      "path": "security",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "security"
+        }
+      ]
+    },
+    {
+      "title": "能耗",
+      "path": "energy",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "energy"
+        }
+      ]
+    },
+    {
+      "title": "Tesla",
+      "path": "tesla",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-vehicle-card"
+        }
+      ]
+    },
+    {
+      "title": "矿场",
+      "path": "mining",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "mining"
+        }
+      ]
+    },
+    {
+      "title": "网络",
+      "path": "network",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "network"
+        }
+      ]
+    },
+    {
+      "title": "客厅电视",
+      "path": "media",
+      "subview": true,
+      "type": "sections",
+      "max_columns": 1,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "title": "电视连接",
+              "content": "Sony Bravia 电视等待配对。请在电视打开时完成 PIN 授权。\n\n[打开设备与服务](/config/integrations/dashboard)"
+            },
+            {
+              "type": "custom:mushroom-media-player-card",
+              "entity": "media_player.bravia_kd_65x7500f",
+              "name": "SONY BRAVIA KD-65X7500F",
+              "use_media_info": true,
+              "show_volume_level": true,
+              "volume_controls": [
+                "volume_mute",
+                "volume_set",
+                "volume_buttons"
+              ],
+              "media_controls": [
+                "on_off",
+                "play_pause_stop"
+              ],
+              "collapsible_controls": false,
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "遥控器",
+              "heading_style": "subtitle",
+              "icon": "mdi:remote-tv",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 4,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "电源",
+                  "icon": "mdi:power",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "TvPower"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "#ef4444"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "#ffffff"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "信号源",
+                  "icon": "mdi:import",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Input"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "静音",
+                  "icon": "mdi:volume-off",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Mute"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "菜单",
+                  "icon": "mdi:menu",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Options"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "返回",
+                  "icon": "mdi:keyboard-return",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Return"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "",
+                  "icon": "mdi:chevron-up",
+                  "show_name": false,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Up"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "主页",
+                  "icon": "mdi:home",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Home"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "",
+                  "icon": "mdi:chevron-left",
+                  "show_name": false,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Left"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "OK",
+                  "icon": "",
+                  "show_name": true,
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Confirm"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "#03a9f4"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "#ffffff"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "",
+                  "icon": "mdi:chevron-right",
+                  "show_name": false,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Right"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "音量 -",
+                  "icon": "mdi:volume-minus",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "VolumeDown"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "",
+                  "icon": "mdi:chevron-down",
+                  "show_name": false,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "Down"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "音量 +",
+                  "icon": "mdi:volume-plus",
+                  "show_name": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "remote.send_command",
+                    "service_data": {
+                      "entity_id": "remote.bravia_kd_65x7500f",
+                      "command": "VolumeUp"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "16px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "62px"
+                      },
+                      {
+                        "padding": "6px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "12px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      },
+                      {
+                        "margin-top": "2px"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "信号源切换",
+              "heading_style": "subtitle",
+              "icon": "mdi:video-input-hdmi",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "HDMI 1",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "HDMI 1"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 1') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 1') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "HDMI 2",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "HDMI 2"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 2') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 2') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "HDMI 3",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "HDMI 3/ARC"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 3/ARC') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 3/ARC') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "HDMI 4",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "HDMI 4"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 4') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === 'HDMI 4') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "视频信号",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "视频信号"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === '视频信号') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === '视频信号') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "name": "屏幕镜像",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.select_source",
+                    "service_data": {
+                      "entity_id": "media_player.bravia_kd_65x7500f",
+                      "source": "屏幕镜像"
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === '屏幕镜像') ? '#03a9f4' : 'var(--ha-card-background, var(--card-background-color, #1c1c1e))'; ]]]"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "[[[ return (states['media_player.bravia_kd_65x7500f']?.attributes?.source === '屏幕镜像') ? '#ffffff' : 'var(--primary-text-color)'; ]]]"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "系统维护",
+              "heading_style": "subtitle",
+              "icon": "mdi:cog-outline",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "button.bravia_kd_65x7500f_terminate_apps",
+                  "name": "清理后台应用",
+                  "icon": "mdi:application-braces-outline",
+                  "icon_color": "orange"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "button.bravia_kd_65x7500f_restart",
+                  "name": "重启电视",
+                  "icon": "mdi:restart",
+                  "icon_color": "red"
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "media_player.bravia_kd_65x7500f",
+                  "state_not": [
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "客厅打印机",
+      "path": "printer",
+      "subview": true,
+      "icon": "mdi:printer",
+      "panel": true,
+      "cards": [
+        {
+          "type": "custom:atlas-subpage-card",
+          "mode": "printer"
+        }
+      ]
+    },
+    {
+      "title": "书房音箱",
+      "path": "homepod",
+      "subview": true,
+      "type": "sections",
+      "max_columns": 1,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:mushroom-media-player-card",
+              "entity": "media_player.bedroom_bedroom",
+              "name": "书房 HomePod mini",
+              "icon": "mdi:speaker",
+              "use_media_info": true,
+              "show_volume_level": true,
+              "volume_controls": [
+                "volume_mute",
+                "volume_set",
+                "volume_buttons"
+              ],
+              "media_controls": [
+                "play_pause_stop",
+                "previous",
+                "next"
+              ],
+              "collapsible_controls": false
+            },
+            {
+              "type": "heading",
+              "heading": "快捷音量",
+              "heading_style": "subtitle",
+              "icon": "mdi:volume-high"
+            },
+            {
+              "type": "grid",
+              "columns": 4,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "20%",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.volume_set",
+                    "service_data": {
+                      "entity_id": "media_player.bedroom_bedroom",
+                      "volume_level": 0.2
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "40%",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.volume_set",
+                    "service_data": {
+                      "entity_id": "media_player.bedroom_bedroom",
+                      "volume_level": 0.4
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "60%",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.volume_set",
+                    "service_data": {
+                      "entity_id": "media_player.bedroom_bedroom",
+                      "volume_level": 0.6
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "80%",
+                  "show_icon": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "media_player.volume_set",
+                    "service_data": {
+                      "entity_id": "media_player.bedroom_bedroom",
+                      "volume_level": 0.8
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "background": "var(--ha-card-background, var(--card-background-color, #1c1c1e))"
+                      },
+                      {
+                        "border-radius": "14px"
+                      },
+                      {
+                        "box-shadow": "var(--ha-card-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.14))"
+                      },
+                      {
+                        "border": "1px solid var(--divider-color, rgba(127, 127, 127, 0.18))"
+                      },
+                      {
+                        "height": "44px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": "600"
+                      },
+                      {
+                        "color": "var(--primary-text-color)"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "系统与设备",
+      "path": "system",
+      "subview": true,
+      "type": "sections",
+      "max_columns": 1,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "人员与终端",
+              "heading_style": "subtitle",
+              "icon": "mdi:account-circle"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:mushroom-person-card",
+                  "entity": "person.owner",
+                  "name": "owner"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "device_tracker.owner_phone",
+                  "name": "Owner Phone"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "家庭设备"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                "vacuum.ke_ting_p10s_pro",
+                "camera.tp_ipc_mainstream",
+                "media_player.bedroom_bedroom",
+                "binary_sensor.atlas_router_wan_connected",
+                "sensor.atlas_router_wan_download",
+                "sensor.atlas_router_wan_upload",
+                "sensor.aurora_printer_status",
+                "sensor.aurora_printer_toner"
+              ],
+              "show_header_toggle": false
+            },
+            {
+              "type": "heading",
+              "heading": "待办与备份",
+              "heading_style": "subtitle",
+              "icon": "mdi:backup-restore"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                {
+                  "entity": "sensor.backup_backup_manager_state",
+                  "name": "备份管理器状态"
+                },
+                {
+                  "entity": "sensor.backup_last_successful_automatic_backup",
+                  "name": "上次成功自动备份"
+                },
+                {
+                  "entity": "sensor.backup_next_scheduled_automatic_backup",
+                  "name": "下次计划备份"
+                },
+                {
+                  "entity": "todo.shopping_list",
+                  "name": "购物清单"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "组件与系统更新",
+              "heading_style": "subtitle",
+              "icon": "mdi:update"
+            },
+            {
+              "type": "entities",
+              "entities": [
+                "update.home_assistant_core_update",
+                "update.home_assistant_operating_system_update",
+                "update.home_assistant_supervisor_update",
+                "update.terminal_ssh_update",
+                "update.file_editor_update",
+                "update.mosquitto_broker_update",
+                "update.postgres_17_update",
+                "update.teslamate_update",
+                "update.grafana_update",
+                "update.tp_link_router"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

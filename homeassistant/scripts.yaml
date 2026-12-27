@@ -1,0 +1,136 @@
+cw_lamp_fade_sleep:
+  alias: 次卧主灯 · 渐暗入睡
+  description: 在指定分钟内平滑降低次卧灯泡亮度并关闭
+  mode: restart
+  icon: mdi:weather-night
+  fields:
+    targets:
+      name: 目标灯泡
+      default:
+      - light.zhi_neng_cai_deng_2
+      - light.zhi_neng_cai_deng_3
+    minutes:
+      name: 渐暗时长(分钟)
+      default: 15
+  sequence:
+  - variables:
+      steps: 10
+      step_sec: '{{ [((minutes | int(15)) * 60 / 10) | int, 5] | max }}'
+      start_bri: '{{ [((state_attr(targets[0], ''brightness'') | int(180)) * 100 /
+        255) | int, 15] | max }}'
+  - repeat:
+      count: '{{ steps }}'
+      sequence:
+      - condition: template
+        value_template: '{{ targets | select(''is_state'', ''on'') | list | length
+          > 0 }}'
+      - variables:
+          next_pct: '{{ [((start_bri * (steps - repeat.index)) / steps) | round(0)
+            | int, 1] | max }}'
+      - delay:
+          seconds: '{{ step_sec }}'
+      - condition: template
+        value_template: '{{ targets | select(''is_state'', ''on'') | list | length
+          > 0 }}'
+      - choose:
+        - conditions:
+          - condition: template
+            value_template: '{{ repeat.index < steps }}'
+          sequence:
+          - action: light.turn_on
+            target:
+              entity_id: '{{ targets }}'
+            data:
+              brightness_pct: '{{ next_pct }}'
+        default:
+        - action: light.turn_off
+          target:
+            entity_id: '{{ targets }}'
+cw_lamp_sleep_auto_fade:
+  alias: 次卧灯 · 夜间静默 1 分钟渐暗关灯
+  description: 1 分钟内平滑降低当前亮着的次卧灯泡亮度并熄灭；期间若手机重新活跃则自动恢复原亮度并取消关灯
+  mode: single
+  icon: mdi:weather-night
+  sequence:
+  - variables:
+      lamp2_on: "{{ is_state('light.zhi_neng_cai_deng_2', 'on') }}"
+      lamp3_on: "{{ is_state('light.zhi_neng_cai_deng_3', 'on') }}"
+      bri2: "{{ state_attr('light.zhi_neng_cai_deng_2', 'brightness') | int(128) }}"
+      bri3: "{{ state_attr('light.zhi_neng_cai_deng_3', 'brightness') | int(128) }}"
+      steps: 12
+  - if:
+    - condition: template
+      value_template: "{{ not lamp2_on and not lamp3_on }}"
+    then:
+    - stop: 次卧灯泡当前均为关闭状态
+  - repeat:
+      count: "{{ steps }}"
+      sequence:
+      - if:
+        - condition: template
+          value_template: "{{ is_state('binary_sensor.owner_phone_wi_fi_huo_yue', 'on') }}"
+        then:
+        - if:
+          - condition: template
+            value_template: "{{ lamp2_on and is_state('light.zhi_neng_cai_deng_2', 'on') }}"
+          then:
+          - action: light.turn_on
+            target:
+              entity_id: light.zhi_neng_cai_deng_2
+            data:
+              brightness: "{{ bri2 }}"
+        - if:
+          - condition: template
+            value_template: "{{ lamp3_on and is_state('light.zhi_neng_cai_deng_3', 'on') }}"
+          then:
+          - action: light.turn_on
+            target:
+              entity_id: light.zhi_neng_cai_deng_3
+            data:
+              brightness: "{{ bri3 }}"
+        - stop: 检测到手机重新活跃，已恢复亮度并中止关灯
+      - if:
+        - condition: template
+          value_template: "{{ is_state('input_boolean.cw_night_phone_idle_auto_off', 'off') or (not is_state('light.zhi_neng_cai_deng_2', 'on') and not is_state('light.zhi_neng_cai_deng_3', 'on')) }}"
+        then:
+        - stop: 已手动关闭功能或灯光已关闭
+      - choose:
+        - conditions:
+          - condition: template
+            value_template: "{{ repeat.index < steps }}"
+          sequence:
+          - if:
+            - condition: template
+              value_template: "{{ lamp2_on and is_state('light.zhi_neng_cai_deng_2', 'on') }}"
+            then:
+            - action: light.turn_on
+              target:
+                entity_id: light.zhi_neng_cai_deng_2
+              data:
+                brightness: "{{ [((bri2 * (steps - repeat.index)) / steps) | round(0) | int, 1] | max }}"
+          - if:
+            - condition: template
+              value_template: "{{ lamp3_on and is_state('light.zhi_neng_cai_deng_3', 'on') }}"
+            then:
+            - action: light.turn_on
+              target:
+                entity_id: light.zhi_neng_cai_deng_3
+              data:
+                brightness: "{{ [((bri3 * (steps - repeat.index)) / steps) | round(0) | int, 1] | max }}"
+          - delay:
+              seconds: 5
+        default:
+        - if:
+          - condition: template
+            value_template: "{{ lamp2_on and is_state('light.zhi_neng_cai_deng_2', 'on') }}"
+          then:
+          - action: light.turn_off
+            target:
+              entity_id: light.zhi_neng_cai_deng_2
+        - if:
+          - condition: template
+            value_template: "{{ lamp3_on and is_state('light.zhi_neng_cai_deng_3', 'on') }}"
+          then:
+          - action: light.turn_off
+            target:
+              entity_id: light.zhi_neng_cai_deng_3

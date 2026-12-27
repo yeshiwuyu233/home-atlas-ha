@@ -1,0 +1,10 @@
+{
+  "domain": "aurora_printer",
+  "name": "Aurora AD 220MNW Printer Bridge",
+  "version": "1.0.0",
+  "dependencies": [
+    "http"
+  ],
+  "integration_type": "service",
+  "iot_class": "local_polling"
+}

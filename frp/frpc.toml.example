@@ -1,0 +1,26 @@
+# FRP Client Template (frpc over WSS) / FRP 客户端配置模板
+# Copy to `/config/frp/frpc.toml` on Home Assistant and replace the placeholders.
+# 复制到 Home Assistant 的 `/config/frp/frpc.toml` 并替换为你的 VPS 与密钥。
+
+serverAddr = "YOUR_VPS_IP_OR_DOMAIN"
+serverPort = 443
+
+# WebSocket Secure transport helps traverse strict NAT / firewalls
+transport.protocol = "wss"
+transport.poolCount = 16
+transport.tcpMux = true
+transport.tcpMuxKeepaliveInterval = 30
+transport.heartbeatInterval = 30
+transport.heartbeatTimeout = 90
+loginFailExit = false
+
+auth.method = "token"
+auth.token = "YOUR_FRP_AUTH_TOKEN"
+
+[[proxies]]
+name = "homeassistant"
+type = "tcp"
+localIP = "127.0.0.1"
+# Set `localPort` to 8123 if your HA uses the default HTTP port (80 if HA listens on 80)
+localPort = 80
+remotePort = 8123

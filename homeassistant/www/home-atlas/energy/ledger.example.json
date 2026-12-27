@@ -1,0 +1,19 @@
+{
+  "account_type": "residential",
+  "time_zone": "Asia/Shanghai",
+  "baseline_date": "2026-01-31",
+  "annual_kwh": 320.5,
+  "month_kwh": 320.5,
+  "daily": {
+    "2026-01-01": 10.2,
+    "2026-01-02": 11.4,
+    "2026-01-03": 9.8
+  },
+  "bills": {
+    "2026-01": {
+      "kwh": 320.5,
+      "cost": 180.0,
+      "source": "example"
+    }
+  }
+}

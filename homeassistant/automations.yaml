@@ -1,0 +1,202 @@
+- id: sync_teslamate_cockpit_json
+  alias: Sync TeslaMate Cockpit JSON
+  description: Export TeslaMate trips, charges and battery health JSON for Home Atlas
+    cockpit
+  triggers:
+  - trigger: time_pattern
+    minutes: /5
+  - trigger: homeassistant
+    event: start
+  conditions: []
+  actions:
+  - action: shell_command.export_teslamate
+    data: {}
+  mode: single
+- id: cw_lamp_1_timer_and_schedule
+  alias: 次卧灯泡 1 · 倒计时与定时开关
+  description: 由 Home Atlas 灯光面板自动管理
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.cw_lamp_1_countdown
+    id: cd_done
+  - trigger: time
+    at: input_datetime.cw_lamp_1_sched_on_time
+    id: sched_on
+  - trigger: time
+    at: input_datetime.cw_lamp_1_sched_off_time
+    id: sched_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: cd_done
+      - condition: state
+        entity_id: input_select.cw_lamp_1_countdown_action
+        state: turn_on
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.zhi_neng_cai_deng_2
+    - conditions:
+      - condition: trigger
+        id: cd_done
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.zhi_neng_cai_deng_2
+    - conditions:
+      - condition: trigger
+        id: sched_on
+      - condition: state
+        entity_id: input_boolean.cw_lamp_1_sched_on_en
+        state: 'on'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.zhi_neng_cai_deng_2
+    - conditions:
+      - condition: trigger
+        id: sched_off
+      - condition: state
+        entity_id: input_boolean.cw_lamp_1_sched_off_en
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.zhi_neng_cai_deng_2
+  mode: parallel
+  max: 5
+- id: cw_lamp_2_timer_and_schedule
+  alias: 次卧灯泡 2 · 倒计时与定时开关
+  description: 由 Home Atlas 灯光面板自动管理
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.cw_lamp_2_countdown
+    id: cd_done
+  - trigger: time
+    at: input_datetime.cw_lamp_2_sched_on_time
+    id: sched_on
+  - trigger: time
+    at: input_datetime.cw_lamp_2_sched_off_time
+    id: sched_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: cd_done
+      - condition: state
+        entity_id: input_select.cw_lamp_2_countdown_action
+        state: turn_on
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.zhi_neng_cai_deng_3
+    - conditions:
+      - condition: trigger
+        id: cd_done
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.zhi_neng_cai_deng_3
+    - conditions:
+      - condition: trigger
+        id: sched_on
+      - condition: state
+        entity_id: input_boolean.cw_lamp_2_sched_on_en
+        state: 'on'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.zhi_neng_cai_deng_3
+    - conditions:
+      - condition: trigger
+        id: sched_off
+      - condition: state
+        entity_id: input_boolean.cw_lamp_2_sched_off_en
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.zhi_neng_cai_deng_3
+  mode: parallel
+  max: 5
+- id: ha_frpc_example_watchdog
+  alias: HA FRP 反代自动拉起与保活 (ha.example.com)
+  description: HA 启动时及每 5 分钟检查并确保 frpc 隧道在线
+  triggers:
+  - trigger: homeassistant
+    event: start
+  - trigger: time_pattern
+    minutes: /5
+  conditions: []
+  actions:
+  - action: shell_command.ensure_ha_frpc
+  mode: single
+- id: cw_night_phone_idle_auto_off
+  alias: 次卧灯 · 夜间手机静默 15 分钟自动渐暗关灯
+  description: 每天 22:30–06:00，人在家且 iPhone (AA-BB-CC-DD-EE-FF) Wi-Fi 静默满 15 分钟时，1 分钟内缓慢渐暗并关闭次卧灯光
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.owner_phone_wi_fi_huo_yue
+    to: 'off'
+    for:
+      minutes: 15
+  - trigger: time
+    at: '22:30:00'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.cw_night_phone_idle_auto_off
+    state: 'on'
+  - condition: time
+    after: '22:30:00'
+    before: 06:00:00
+  - condition: state
+    entity_id: person.owner
+    state: home
+  - condition: template
+    value_template: '{{ state_attr(''sensor.atlas_router_wan'', ''phone_online'')
+      == true }}'
+  - condition: state
+    entity_id: binary_sensor.owner_phone_wi_fi_huo_yue
+    state: 'off'
+  - condition: template
+    value_template: '{{ (state_attr(''sensor.atlas_router_wan'', ''phone_idle_minutes'')
+      | float(0)) >= 14.5 }}'
+  - condition: template
+    value_template: '{{ is_state(''light.zhi_neng_cai_deng_2'', ''on'') or is_state(''light.zhi_neng_cai_deng_3'',
+      ''on'') }}'
+  actions:
+  - action: script.cw_lamp_sleep_auto_fade
+    data: {}
+  mode: single
+- id: cw_lamp_power_restore_read_mode
+  alias: 次卧灯 · 断电重连默认切换阅读模式
+  description: 次卧灯泡断电重新通电上线（unavailable → on）时，自动切换到专注阅读模式（4500K · 85% 亮度）；软件关灯期间偶发重连（unavailable
+    → off）不会误亮
+  triggers:
+  - trigger: state
+    entity_id:
+    - light.zhi_neng_cai_deng_2
+    - light.zhi_neng_cai_deng_3
+    from: unavailable
+    to: 'on'
+  conditions: []
+  actions:
+  - delay:
+      milliseconds: 500
+  - condition: template
+    value_template: '{{ is_state(trigger.entity_id, ''on'') }}'
+  - action: light.turn_on
+    target:
+      entity_id: '{{ trigger.entity_id }}'
+    data:
+      color_temp_kelvin: 4500
+      brightness_pct: 85
+  mode: parallel
+  max: 4

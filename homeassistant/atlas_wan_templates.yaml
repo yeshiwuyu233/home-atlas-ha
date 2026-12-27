@@ -1,0 +1,46 @@
+- binary_sensor:
+    - name: Atlas Router WAN Connected
+      unique_id: atlas_router_wan_connected_tl_r5009pe_ac
+      device_class: connectivity
+      availability: "{{ states('sensor.atlas_router_wan') in ['connected', 'disconnected'] }}"
+      state: "{{ is_state('sensor.atlas_router_wan', 'connected') }}"
+    - name: owner 手机 Wi-Fi 活跃
+      unique_id: owner_phone_wifi_active_aabb
+      icon: "{{ 'mdi:cellphone-wireless' if state_attr('sensor.atlas_router_wan', 'phone_active') == true else 'mdi:cellphone-off' }}"
+      availability: "{{ state_attr('sensor.atlas_router_wan', 'phone_online') is boolean }}"
+      state: "{{ state_attr('sensor.atlas_router_wan', 'phone_active') == true }}"
+      attributes:
+        online: "{{ state_attr('sensor.atlas_router_wan', 'phone_online') }}"
+        ip: "{{ state_attr('sensor.atlas_router_wan', 'phone_ip') }}"
+        speed_kbps: "{{ state_attr('sensor.atlas_router_wan', 'phone_speed_kbps') }}"
+        idle_minutes: "{{ state_attr('sensor.atlas_router_wan', 'phone_idle_minutes') }}"
+- sensor:
+    - name: Atlas Router WAN Download
+      unique_id: atlas_router_wan_download_tl_r5009pe_ac
+      device_class: data_rate
+      state_class: measurement
+      unit_of_measurement: kB/s
+      availability: "{{ state_attr('sensor.atlas_router_wan', 'download') is number }}"
+      state: "{{ state_attr('sensor.atlas_router_wan', 'download') }}"
+    - name: Atlas Router WAN Upload
+      unique_id: atlas_router_wan_upload_tl_r5009pe_ac
+      device_class: data_rate
+      state_class: measurement
+      unit_of_measurement: kB/s
+      availability: "{{ state_attr('sensor.atlas_router_wan', 'upload') is number }}"
+      state: "{{ state_attr('sensor.atlas_router_wan', 'upload') }}"
+    - name: owner 手机 Wi-Fi 实时网速
+      unique_id: owner_phone_wifi_speed_aabb
+      device_class: data_rate
+      state_class: measurement
+      unit_of_measurement: kB/s
+      icon: mdi:speedometer-medium
+      availability: "{{ state_attr('sensor.atlas_router_wan', 'phone_speed_kbps') is number }}"
+      state: "{{ state_attr('sensor.atlas_router_wan', 'phone_speed_kbps') }}"
+    - name: owner 手机 Wi-Fi 静默时长
+      unique_id: owner_phone_wifi_idle_minutes_aabb
+      state_class: measurement
+      unit_of_measurement: min
+      icon: mdi:timer-sand
+      availability: "{{ state_attr('sensor.atlas_router_wan', 'phone_idle_minutes') is number }}"
+      state: "{{ state_attr('sensor.atlas_router_wan', 'phone_idle_minutes') }}"

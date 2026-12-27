@@ -1,0 +1,59 @@
+Home Atlas:
+  primary-color: "#7ad3a1"
+  accent-color: "#7ad3a1"
+  dark-primary-color: "#5ec4e8"
+  light-primary-color: "#b7d5b7"
+  text-primary-color: "#ecf0ed"
+  primary-text-color: "#ecf0ed"
+  secondary-text-color: "#8f9b96"
+  disabled-text-color: "#5f6b67"
+
+  primary-background-color: "#121719"
+  secondary-background-color: "#172022"
+  divider-color: "rgba(255, 255, 255, 0.09)"
+  outline-color: "rgba(255, 255, 255, 0.14)"
+
+  app-header-background-color: "#111718"
+  app-header-text-color: "#ecf0ed"
+  app-header-edit-background-color: "#172022"
+  app-header-edit-text-color: "#ecf0ed"
+
+  sidebar-background-color: "#111718"
+  sidebar-text-color: "#c8d2cd"
+  sidebar-icon-color: "#8f9b96"
+  sidebar-selected-background-color: "rgba(122, 211, 161, 0.14)"
+  sidebar-selected-icon-color: "#7ad3a1"
+  sidebar-selected-text-color: "#ecf0ed"
+
+  card-background-color: "#182426"
+  ha-card-background: "rgba(24, 36, 38, 0.72)"
+  ha-card-border-color: "rgba(255, 255, 255, 0.13)"
+  ha-card-border-radius: "16px"
+  ha-card-box-shadow: "0 14px 36px rgba(0, 0, 0, 0.28)"
+
+  mdc-theme-primary: "#7ad3a1"
+  mdc-theme-secondary: "#5ec4e8"
+  mdc-theme-surface: "#182426"
+  mdc-theme-background: "#121719"
+  mdc-theme-on-primary: "#10231b"
+  mdc-theme-on-surface: "#ecf0ed"
+
+  paper-listbox-background-color: "#172022"
+  paper-dialog-background-color: "#172022"
+  ha-dialog-surface-background: "#172022"
+  input-fill-color: "rgba(255, 255, 255, 0.06)"
+  input-ink-color: "#ecf0ed"
+  input-label-ink-color: "#8f9b96"
+  input-idle-line-color: "rgba(255, 255, 255, 0.2)"
+  input-hover-line-color: "#7ad3a1"
+
+  switch-checked-button-color: "#7ad3a1"
+  switch-checked-track-color: "rgba(122, 211, 161, 0.45)"
+  switch-unchecked-button-color: "#c8d2cd"
+  switch-unchecked-track-color: "#3a4647"
+
+  state-icon-color: "#8f9b96"
+  state-icon-active-color: "#7ad3a1"
+
+  modes:
+    dark: {}

@@ -1,0 +1,94 @@
+esphome:
+  name: dooya-curtain-01
+  friendly_name: Dooya Curtain 01
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  baud_rate: 115200
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: NONE
+  fast_connect: false
+  manual_ip:
+    static_ip: 192.168.1.220
+    gateway: 192.168.1.1
+    subnet: 255.255.255.0
+    dns1: 192.168.1.1
+
+uart:
+  id: dooya_uart
+  tx_pin: GPIO5
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+cover:
+  - platform: template
+    name: "杜亚窗帘"
+    id: dooya_cover
+    device_class: curtain
+    optimistic: true
+    assumed_state: true
+    has_position: true
+
+    open_action:
+      - uart.write:
+          id: dooya_uart
+          data: [0x55, 0x00, 0x00, 0x03, 0x02, 0x04, 0x64, 0xB2, 0xE1]
+
+    close_action:
+      - uart.write:
+          id: dooya_uart
+          data: [0x55, 0x00, 0x00, 0x03, 0x02, 0x04, 0x00, 0x59, 0xE0]
+
+    stop_action:
+      - uart.write:
+          id: dooya_uart
+          data: [0x55, 0x00, 0x00, 0x03, 0x01, 0x03, 0x12, 0x9C]
+
+    position_action:
+      - uart.write:
+          id: dooya_uart
+          data: !lambda |-
+            int percent = int(pos * 100.0f + 0.5f);
+            if (percent < 0) percent = 0;
+            if (percent > 100) percent = 100;
+
+            std::vector<uint8_t> frame = {
+              0x55, 0x00, 0x00, 0x03,
+              0x02, 0x04, (uint8_t) percent
+            };
+
+            uint16_t crc = 0x1804;
+
+            for (uint8_t b : frame) {
+              crc ^= b;
+              for (int i = 0; i < 8; i++) {
+                if (crc & 1)
+                  crc = (crc >> 1) ^ 0xA001;
+                else
+                  crc >>= 1;
+              }
+            }
+
+            frame.push_back((uint8_t)(crc >> 8));
+            frame.push_back((uint8_t)(crc & 0xFF));
+
+            return frame;

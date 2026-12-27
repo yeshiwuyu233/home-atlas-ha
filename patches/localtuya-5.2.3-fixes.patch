@@ -1,0 +1,464 @@
+--- light.py.bak
++++ light.py
+@@ -8,6 +8,7 @@
+ import voluptuous as vol
+ from homeassistant.components.light import (
+     ATTR_BRIGHTNESS,
++    ATTR_COLOR_TEMP_KELVIN,
+     ATTR_EFFECT,
+     ATTR_HS_COLOR,
+     DOMAIN,
+@@ -170,6 +171,8 @@
+             CONF_BRIGHTNESS_UPPER, DEFAULT_UPPER_BRIGHTNESS
+         )
+         self._upper_color_temp = self._upper_brightness
++        self._min_kelvin = int(self._config.get(CONF_COLOR_TEMP_MIN_KELVIN, DEFAULT_MIN_KELVIN))
++        self._max_kelvin = int(self._config.get(CONF_COLOR_TEMP_MAX_KELVIN, DEFAULT_MAX_KELVIN))
+         self._max_mired = color_util.color_temperature_kelvin_to_mired(
+             self._config.get(CONF_COLOR_TEMP_MIN_KELVIN, DEFAULT_MIN_KELVIN)
+         )
+@@ -205,7 +208,7 @@
+     @property
+     def brightness(self):
+         """Return the brightness of the light."""
+-        if self.is_color_mode or self.is_white_mode:
++        if (self.is_color_mode or self.is_white_mode) and self._brightness is not None:
+             return map_range(
+                 self._brightness, self._lower_brightness, self._upper_brightness, 0, 255
+             )
+@@ -226,7 +229,7 @@
+     @property
+     def color_temp(self):
+         """Return the color_temp of the light."""
+-        if self.has_config(CONF_COLOR_TEMP) and self.is_white_mode:
++        if self.has_config(CONF_COLOR_TEMP) and self.is_white_mode and self._color_temp is not None:
+             color_temp_value = (
+                 self._upper_color_temp - self._color_temp
+                 if self._color_temp_reverse
+@@ -252,6 +255,34 @@
+         return self._max_mired
+ 
+     @property
++    def min_color_temp_kelvin(self):
++        """Return minimum color temperature in Kelvin."""
++        return self._min_kelvin
++
++    @property
++    def max_color_temp_kelvin(self):
++        """Return maximum color temperature in Kelvin."""
++        return self._max_kelvin
++
++    @property
++    def color_temp_kelvin(self):
++        """Return the color_temp of the light in Kelvin."""
++        if self.has_config(CONF_COLOR_TEMP) and self.is_white_mode and self._color_temp is not None:
++            color_temp_value = (
++                self._upper_color_temp - self._color_temp
++                if self._color_temp_reverse
++                else self._color_temp
++            )
++            return int(
++                round(
++                    self._min_kelvin
++                    + ((self._max_kelvin - self._min_kelvin) / max(1, self._upper_color_temp))
++                    * color_temp_value
++                )
++            )
++        return None
++
++    @property
+     def effect(self):
+         """Return the current effect for this light."""
+         if self.is_scene_mode or self.is_music_mode:
+@@ -333,7 +364,12 @@
+         return color_mode is not None and color_mode == self._modes.music
+ 
+     def __is_color_rgb_encoded(self):
+-        return len(self.dps_conf(CONF_COLOR)) > 12
++        color = self.dps_conf(CONF_COLOR) if (self._status and str(self._config.get(CONF_COLOR)) in self._status) else None
++        if isinstance(color, str):
++            return len(color) > 12
++        # Tuya protocol 3.1 bulbs (DP < 20) use 14-char RRGGBBHHHHSSVV encoding
++        color_dp = self._config.get(CONF_COLOR)
++        return isinstance(color_dp, int) and color_dp < 20
+ 
+     def __find_scene_by_scene_data(self, data):
+         return next(
+@@ -342,30 +378,42 @@
+         )
+ 
+     def __get_color_mode(self):
+-        return (
+-            self.dps_conf(CONF_COLOR_MODE)
+-            if self.has_config(CONF_COLOR_MODE)
+-            else self._modes.white
++        if not self.has_config(CONF_COLOR_MODE):
++            return self._modes.white
++        cm_dp = str(self._config.get(CONF_COLOR_MODE))
++        if not self._status or cm_dp not in self._status:
++            return None
++        return self._status.get(cm_dp)
++
++    def _encode_color(self, hs, brightness):
++        hue = max(0, min(360, round(hs[0])))
++        sat_pct = max(0.0, min(100.0, float(hs[1])))
++        bri = max(self._lower_brightness, min(self._upper_brightness, int(brightness)))
++        if self.__is_color_rgb_encoded():
++            val_pct = max(1, min(100, int(round(bri * 100 / max(1, self._upper_brightness)))))
++            rgb = color_util.color_hsv_to_RGB(hue, sat_pct, val_pct)
++            return "{:02x}{:02x}{:02x}{:04x}{:02x}{:02x}".format(
++                max(0, min(255, round(rgb[0]))),
++                max(0, min(255, round(rgb[1]))),
++                max(0, min(255, round(rgb[2]))),
++                hue,
++                max(0, min(255, round(sat_pct * 255 / 100))),
++                max(0, min(255, bri)),
++            )
++        return "{:04x}{:04x}{:04x}".format(
++            hue,
++            max(0, min(1000, round(sat_pct * 10.0))),
++            bri,
+         )
+ 
+     async def async_turn_on(self, **kwargs):
+-        """Turn on or control the light."""
++        """Turn on or control the light without conflicting mode DPS."""
+         states = {}
+         if not self.is_on:
+             states[self._dp_id] = True
+         features = self.supported_features
+-        brightness = None
+-        if ATTR_EFFECT in kwargs and (features & LightEntityFeature.EFFECT):
+-            scene = self._scenes.get(kwargs[ATTR_EFFECT])
+-            if scene is not None:
+-                if scene.startswith(MODE_SCENE):
+-                    states[self._config.get(CONF_COLOR_MODE)] = scene
+-                else:
+-                    states[self._config.get(CONF_COLOR_MODE)] = MODE_SCENE
+-                    states[self._config.get(CONF_SCENE)] = scene
+-            elif kwargs[ATTR_EFFECT] == SCENE_MUSIC:
+-                states[self._config.get(CONF_COLOR_MODE)] = MODE_MUSIC
+ 
++        brightness = None
+         if ATTR_BRIGHTNESS in kwargs and (
+             ColorMode.BRIGHTNESS in self.supported_color_modes
+             or self.has_config(CONF_BRIGHTNESS)
+@@ -378,76 +426,75 @@
+                 self._lower_brightness,
+                 self._upper_brightness,
+             )
+-            if self.is_white_mode:
+-                states[self._config.get(CONF_BRIGHTNESS)] = brightness
++
++        effective_bri = (
++            brightness
++            if brightness is not None
++            else (
++                self._brightness
++                if self._brightness is not None
++                else self._upper_brightness
++            )
++        )
++        effective_bri = max(self._lower_brightness, min(self._upper_brightness, int(effective_bri)))
++
++        has_ct = (
++            ATTR_COLOR_TEMP_KELVIN in kwargs or ColorMode.COLOR_TEMP in kwargs
++        ) and ColorMode.COLOR_TEMP in self.supported_color_modes
++        has_hs = ATTR_HS_COLOR in kwargs and ColorMode.HS in self.supported_color_modes
++        has_effect = ATTR_EFFECT in kwargs and (features & LightEntityFeature.EFFECT)
++
++        if has_effect:
++            scene = self._scenes.get(kwargs[ATTR_EFFECT])
++            if scene is not None:
++                if scene.startswith(MODE_SCENE):
++                    states[self._config.get(CONF_COLOR_MODE)] = scene
++                else:
++                    states[self._config.get(CONF_COLOR_MODE)] = MODE_SCENE
++                    states[self._config.get(CONF_SCENE)] = scene
++            elif kwargs[ATTR_EFFECT] == SCENE_MUSIC:
++                states[self._config.get(CONF_COLOR_MODE)] = MODE_MUSIC
++        elif has_ct:
++            if ATTR_COLOR_TEMP_KELVIN in kwargs:
++                kelvin = max(self._min_kelvin, min(self._max_kelvin, int(kwargs[ATTR_COLOR_TEMP_KELVIN])))
++                ratio = (kelvin - self._min_kelvin) / max(1, (self._max_kelvin - self._min_kelvin))
++                if self._color_temp_reverse:
++                    ratio = 1.0 - ratio
++                color_temp = int(round(ratio * self._upper_color_temp))
+             else:
+-                if self.__is_color_rgb_encoded():
+-                    rgb = color_util.color_hsv_to_RGB(
+-                        self._hs[0],
+-                        self._hs[1],
+-                        int(brightness * 100 / self._upper_brightness),
++                mired = max(self._min_mired, min(self._max_mired, int(kwargs[ColorMode.COLOR_TEMP])))
++                if self._color_temp_reverse:
++                    mired = self._max_mired - (mired - self._min_mired)
++                color_temp = int(
++                    round(
++                        self._upper_color_temp
++                        - (self._upper_color_temp / max(1, (self._max_mired - self._min_mired)))
++                        * (mired - self._min_mired)
+                     )
+-                    color = "{:02x}{:02x}{:02x}{:04x}{:02x}{:02x}".format(
+-                        round(rgb[0]),
+-                        round(rgb[1]),
+-                        round(rgb[2]),
+-                        round(self._hs[0]),
+-                        round(self._hs[1] * 255 / 100),
+-                        brightness,
+-                    )
+-                else:
+-                    color = "{:04x}{:04x}{:04x}".format(
+-                        round(self._hs[0]), round(self._hs[1] * 10.0), brightness
+-                    )
+-                states[self._config.get(CONF_COLOR)] = color
+-                states[self._config.get(CONF_COLOR_MODE)] = MODE_COLOR
+-
+-        if ATTR_HS_COLOR in kwargs and ColorMode.HS in self.supported_color_modes:
+-            if brightness is None:
+-                brightness = self._brightness
++                )
++            states[self._config.get(CONF_COLOR_MODE)] = self._modes.white
++            if self.has_config(CONF_BRIGHTNESS):
++                states[self._config.get(CONF_BRIGHTNESS)] = effective_bri
++            states[self._config.get(CONF_COLOR_TEMP)] = color_temp
++        elif has_hs:
+             hs = kwargs[ATTR_HS_COLOR]
+             if hs[1] == 0 and self.has_config(CONF_BRIGHTNESS):
+-                states[self._config.get(CONF_BRIGHTNESS)] = brightness
+-                states[self._config.get(CONF_COLOR_MODE)] = MODE_WHITE
++                states[self._config.get(CONF_COLOR_MODE)] = self._modes.white
++                states[self._config.get(CONF_BRIGHTNESS)] = effective_bri
+             else:
+-                if self.__is_color_rgb_encoded():
+-                    rgb = color_util.color_hsv_to_RGB(
+-                        hs[0], hs[1], int(brightness * 100 / self._upper_brightness)
+-                    )
+-                    color = "{:02x}{:02x}{:02x}{:04x}{:02x}{:02x}".format(
+-                        round(rgb[0]),
+-                        round(rgb[1]),
+-                        round(rgb[2]),
+-                        round(hs[0]),
+-                        round(hs[1] * 255 / 100),
+-                        brightness,
+-                    )
+-                else:
+-                    color = "{:04x}{:04x}{:04x}".format(
+-                        round(hs[0]), round(hs[1] * 10.0), brightness
+-                    )
+-                states[self._config.get(CONF_COLOR)] = color
+-                states[self._config.get(CONF_COLOR_MODE)] = MODE_COLOR
++                states[self._config.get(CONF_COLOR_MODE)] = self._modes.color
++                states[self._config.get(CONF_COLOR)] = self._encode_color(hs, effective_bri)
++        elif brightness is not None:
++            if self.is_color_mode and self._hs is not None and ColorMode.HS in self.supported_color_modes:
++                states[self._config.get(CONF_COLOR_MODE)] = self._modes.color
++                states[self._config.get(CONF_COLOR)] = self._encode_color(self._hs, brightness)
++            elif self.has_config(CONF_BRIGHTNESS):
++                if not self.is_white_mode and self.has_config(CONF_COLOR_MODE):
++                    states[self._config.get(CONF_COLOR_MODE)] = self._modes.white
++                states[self._config.get(CONF_BRIGHTNESS)] = brightness
+ 
+-        if ColorMode.COLOR_TEMP in kwargs and ColorMode.COLOR_TEMP in self.supported_color_modes:
+-            if brightness is None:
+-                brightness = self._brightness
+-            mired = int(kwargs[ColorMode.COLOR_TEMP])
+-            if self._color_temp_reverse:
+-                mired = self._max_mired - (mired - self._min_mired)
+-            if mired < self._min_mired:
+-                mired = self._min_mired
+-            elif mired > self._max_mired:
+-                mired = self._max_mired
+-            color_temp = int(
+-                self._upper_color_temp
+-                - (self._upper_color_temp / (self._max_mired - self._min_mired))
+-                * (mired - self._min_mired)
+-            )
+-            states[self._config.get(CONF_COLOR_MODE)] = MODE_WHITE
+-            states[self._config.get(CONF_BRIGHTNESS)] = brightness
+-            states[self._config.get(CONF_COLOR_TEMP)] = color_temp
+-        await self._device.set_dps(states)
++        if states:
++            await self._device.set_dps(states)
+ 
+     async def async_turn_off(self, **kwargs):
+         """Turn Tuya light off."""
+--- common.py.bak_20261216
++++ common.py
+@@ -316,29 +316,55 @@
+             self._dev_config_entry[CONF_FRIENDLY_NAME],
+         )
+ 
++    async def _ensure_connected_and_run(self, fn, desc):
++        """Execute a DP write with fast reconnect and one automatic retry."""
++        for attempt in range(2):
++            if self._interface is None:
++                self.async_connect()
++                for _ in range(25):
++                    if self._interface is not None:
++                        break
++                    await asyncio.sleep(0.1)
++            if self._interface is None:
++                self.error(
++                    "Not connected to device %s (%s)",
++                    self._dev_config_entry[CONF_FRIENDLY_NAME],
++                    desc,
++                )
++                return
++            try:
++                await fn(self._interface)
++                return
++            except Exception as ex:  # pylint: disable=broad-except
++                if attempt == 0:
++                    self.warning(
++                        "Retrying %s after transient error (%r) - reconnecting...",
++                        desc,
++                        ex,
++                    )
++                    if self._interface is not None:
++                        try:
++                            await self._interface.close()
++                        except Exception:
++                            pass
++                        self._interface = None
++                    await asyncio.sleep(0.2)
++                else:
++                    self.exception("Failed to set %s after retry", desc)
++
+     async def set_dp(self, state, dp_index):
+         """Change value of a DP of the Tuya device."""
+-        if self._interface is not None:
+-            try:
+-                await self._interface.set_dp(state, dp_index)
+-            except Exception:  # pylint: disable=broad-except
+-                self.exception("Failed to set DP %d to %s", dp_index, str(state))
+-        else:
+-            self.error(
+-                "Not connected to device %s", self._dev_config_entry[CONF_FRIENDLY_NAME]
+-            )
++        await self._ensure_connected_and_run(
++            lambda iface: iface.set_dp(state, dp_index),
++            f"DP {dp_index} to {state}",
++        )
+ 
+     async def set_dps(self, states):
+         """Change value of a DPs of the Tuya device."""
+-        if self._interface is not None:
+-            try:
+-                await self._interface.set_dps(states)
+-            except Exception:  # pylint: disable=broad-except
+-                self.exception("Failed to set DPs %r", states)
+-        else:
+-            self.error(
+-                "Not connected to device %s", self._dev_config_entry[CONF_FRIENDLY_NAME]
+-            )
++        await self._ensure_connected_and_run(
++            lambda iface: iface.set_dps(states),
++            f"DPs {states!r}",
++        )
+ 
+     @callback
+     def status_updated(self, status):
+--- pytuya/__init__.py.bak_20261216
++++ pytuya/__init__.py
+@@ -588,6 +588,7 @@
+         self.on_connected = on_connected
+         self.heartbeater = None
+         self.dps_cache = {}
++        self._exchange_lock = asyncio.Lock()
+         self.local_nonce = b"0123456789abcdef"  # not-so-random random key
+         self.remote_nonce = b""
+ 
+@@ -642,16 +643,23 @@
+         async def heartbeat_loop():
+             """Continuously send heart beat updates."""
+             self.debug("Started heartbeat loop")
++            hb_failures = 0
+             while True:
+                 try:
+-                    await self.heartbeat()
++                    if not self._exchange_lock.locked():
++                        await self.heartbeat()
++                        hb_failures = 0
+                     await asyncio.sleep(HEARTBEAT_INTERVAL)
+                 except asyncio.CancelledError:
+                     self.debug("Stopped heartbeat loop")
+                     raise
+                 except asyncio.TimeoutError:
+-                    self.debug("Heartbeat failed due to timeout, disconnecting")
+-                    break
++                    hb_failures += 1
++                    if hb_failures >= 3:
++                        self.debug("Heartbeat timed out %d times, disconnecting", hb_failures)
++                        break
++                    self.debug("Transient heartbeat timeout (%d/3), retrying", hb_failures)
++                    await asyncio.sleep(3)
+                 except Exception as ex:  # pylint: disable=broad-except
+                     self.exception("Heartbeat failed (%s), disconnecting", ex)
+                     break
+@@ -671,6 +679,8 @@
+         """Disconnected from device."""
+         self.debug("Connection lost: %s", exc)
+         self.real_local_key = self.local_key
++        if self.dispatcher is not None:
++            self.dispatcher.abort()
+         try:
+             listener = self.listener and self.listener()
+             if listener is not None:
+@@ -742,6 +752,12 @@
+ 
+     async def exchange(self, command, dps=None):
+         """Send and receive a message, returning response from device."""
++        async with self._exchange_lock:
++            if not self.transport or not self.dispatcher:
++                return None
++            return await self._exchange_unlocked(command, dps)
++
++    async def _exchange_unlocked(self, command, dps=None):
+         if self.version == 3.4 and self.real_local_key == self.local_key:
+             self.debug("3.4 device: negotiating a new session key")
+             await self._negotiate_session_key()
+@@ -754,7 +770,6 @@
+         payload = self._generate_payload(command, dps)
+         real_cmd = payload.cmd
+         dev_type = self.dev_type
+-        # self.debug("Exchange: payload %r %r", payload.cmd, payload.payload)
+ 
+         # Wait for special sequence number if heartbeat or reset
+         seqno = self.seqno
+@@ -765,21 +780,20 @@
+             seqno = MessageDispatcher.RESET_SEQNO
+ 
+         enc_payload = self._encode_message(payload)
++        if not self.transport:
++            return None
+         self.transport.write(enc_payload)
+-        msg = await self.dispatcher.wait_for(seqno, payload.cmd)
++        wait_timeout = 2.5 if real_cmd in (CONTROL, CONTROL_NEW) else 5
++        msg = await self.dispatcher.wait_for(seqno, payload.cmd, timeout=wait_timeout)
+         if msg is None:
+             self.debug("Wait was aborted for seqno %d", seqno)
+-            return None
++            raise ConnectionError(f"Connection aborted while waiting for seqno {seqno}")
+ 
+-        # TODO: Verify stuff, e.g. CRC sequence number?
+         if real_cmd in [HEART_BEAT, CONTROL, CONTROL_NEW] and len(msg.payload) == 0:
+-            # device may send messages with empty payload in response
+-            # to a HEART_BEAT or CONTROL or CONTROL_NEW command: consider them an ACK
+             self.debug("ACK received for command %d: ignoring it", real_cmd)
+             return None
+         payload = self._decode_payload(msg.payload)
+ 
+-        # Perform a new exchange (once) if we switched device type
+         if dev_type != self.dev_type:
+             self.debug(
+                 "Re-send %s due to device type change (%s -> %s)",
+@@ -787,7 +801,7 @@
+                 dev_type,
+                 self.dev_type,
+             )
+-            return await self.exchange(command, dps)
++            return await self._exchange_unlocked(command, dps)
+         return payload
+ 
+     async def status(self):

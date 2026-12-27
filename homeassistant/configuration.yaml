@@ -1,0 +1,205 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+rest:
+  - resource: http://192.168.1.14:8888/api/fleet
+    scan_interval: 30
+    sensor:
+      - name: "Pearl 本轮累计产币"
+        unique_id: pearl_round_reward
+        value_template: "{{ value_json.fleet.round.reward | float(0) | round(5) }}"
+        unit_of_measurement: "PRL"
+        icon: mdi:pickaxe
+        json_attributes_path: "$.fleet.round"
+        json_attributes:
+          - allocatedReward
+          - startedAt
+
+      - name: "Pearl 今日产币"
+        unique_id: pearl_day_reward
+        value_template: "{{ value_json.fleet.day.reward | float(0) | round(5) }}"
+        unit_of_measurement: "PRL"
+        icon: mdi:calendar-today
+
+      - name: "Pearl 钱包已付"
+        unique_id: pearl_wallet_paid
+        value_template: "{{ value_json.fleet.wallet.paid | float(0) | round(4) }}"
+        unit_of_measurement: "PRL"
+        icon: mdi:wallet-outline
+        json_attributes_path: "$.fleet.wallet"
+        json_attributes:
+          - pending
+          - inTransit
+
+      - name: "Pearl 5060 本轮算力"
+        unique_id: pearl_5060_round_hashrate
+        value_template: "{{ (value_json.fleet.workers[0].hashrateRound | float(0) / 1e12) | round(2) }}"
+        unit_of_measurement: "TH/s"
+        icon: mdi:speedometer
+        json_attributes_path: "$.fleet.workers[0]"
+        json_attributes:
+          - status
+          - valid
+          - stale
+          - hashrate1h
+          - roundEstimate
+
+      - name: "Pearl WORKER2 本轮算力"
+        unique_id: pearl_worker2_round_hashrate
+        value_template: "{{ (value_json.fleet.workers[1].hashrateRound | float(0) / 1e12) | round(2) }}"
+        unit_of_measurement: "TH/s"
+        icon: mdi:laptop
+        json_attributes_path: "$.fleet.workers[1]"
+        json_attributes:
+          - status
+          - valid
+          - stale
+          - hashrate1h
+          - roundEstimate
+
+  - resource: http://192.168.1.14:8888/api/status
+    scan_interval: 15
+    sensor:
+      - name: "Pearl 5060 GPU 温度"
+        unique_id: pearl_5060_gpu_temp
+        value_template: "{{ value_json.gpu.temperature | float(0) | round(1) }}"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        icon: mdi:thermometer
+
+      - name: "Pearl 5060 GPU 功耗"
+        unique_id: pearl_5060_gpu_power
+        value_template: "{{ value_json.gpu.power | float(0) | round(1) }}"
+        unit_of_measurement: "W"
+        device_class: power
+        icon: mdi:flash
+
+      - name: "Pearl 5060 风扇转速"
+        unique_id: pearl_5060_gpu_fan
+        value_template: "{{ value_json.gpu.fan | int(0) }}"
+        unit_of_measurement: "%"
+        icon: mdi:fan
+
+      - name: "Pearl 5060 进程状态"
+        unique_id: pearl_5060_process
+        value_template: "{{ '运行中' if value_json.process else '已停止' }}"
+        icon: mdi:chip
+
+  - resource: http://192.168.1.14:8888/api/fleet/worker2-control
+    scan_interval: 15
+    sensor:
+      - name: "Pearl WORKER2 远控状态"
+        unique_id: pearl_worker2_control_state
+        value_template: "{{ '运行中' if value_json.state == 'running' else '已停止' }}"
+        icon: mdi:remote-desktop
+        json_attributes:
+          - online
+          - instance
+          - state
+          - pending
+
+rest_command:
+  pearl_5060_start:
+    url: http://192.168.1.14:8888/api/continuous
+    method: POST
+    content_type: "application/json"
+    payload: "{}"
+  pearl_5060_stop:
+    url: http://192.168.1.14:8888/api/stop
+    method: POST
+    content_type: "application/json"
+    payload: "{}"
+  pearl_all_stop:
+    url: http://192.168.1.14:8888/api/all/stop
+    method: POST
+    content_type: "application/json"
+    payload: "{}"
+  pearl_round_split:
+    url: http://192.168.1.14:8888/api/fleet/round/split
+    method: POST
+    content_type: "application/json"
+    payload: "{}"
+  pearl_worker2_start:
+    url: http://192.168.1.14:8888/api/fleet/worker2-control
+    method: POST
+    content_type: "application/json"
+    payload: '{"action":"start","instance":"{{ state_attr(''sensor.pearl_worker2_yuan_kong_zhuang_tai'', ''instance'') }}"}'
+  pearl_worker2_stop:
+    url: http://192.168.1.14:8888/api/fleet/worker2-control
+    method: POST
+    content_type: "application/json"
+    payload: '{"action":"stop","instance":"{{ state_attr(''sensor.pearl_worker2_yuan_kong_zhuang_tai'', ''instance'') }}"}'
+
+shell_command:
+  ensure_ha_frpc: "/config/frp/ensure_frpc.sh"
+  export_teslamate: "python3 /config/export_teslamate.py"
+
+mqtt: !include teslamate_mqtt.yaml
+
+command_line: !include atlas_wan.yaml
+template: !include atlas_wan_templates.yaml
+
+atlas_vehicle_archive:
+aurora_printer:
+sensor:
+  - platform: snmp
+    name: "震旦打印机 碳粉剩余"
+    unique_id: aurora_printer_toner
+    host: 192.168.1.120
+    community: public
+    version: "2c"
+    baseoid: 1.3.6.1.2.1.43.11.1.1.9.1.1
+    unit_of_measurement: "%"
+    scan_interval: 300
+
+  - platform: snmp
+    name: "震旦打印机 状态"
+    unique_id: aurora_printer_status
+    host: 192.168.1.120
+    community: public
+    version: "2c"
+    baseoid: 1.3.6.1.2.1.25.3.5.1.1.1
+    value_template: >-
+      {% set map = {'1': '其他', '2': '未知', '3': '空闲', '4': '打印中', '5': '预热中'} %}
+      {{ map.get(value, value) }}
+    scan_interval: 60
+
+  - platform: snmp
+    name: "震旦打印机 硬件状态"
+    unique_id: aurora_printer_device_status
+    host: 192.168.1.120
+    community: public
+    version: "2c"
+    baseoid: 1.3.6.1.2.1.25.3.2.1.5.1
+    value_template: >-
+      {% set map = {'2': '正常', '3': '警告', '4': '测试中', '5': '故障'} %}
+      {{ map.get(value, value) }}
+    scan_interval: 60
+
+  - platform: snmp
+    name: "震旦打印机 TCP连接数"
+    unique_id: aurora_printer_tcp_connections
+    host: 192.168.1.120
+    community: public
+    version: "2c"
+    baseoid: 1.3.6.1.2.1.6.9.0
+    scan_interval: 120
+
+  - platform: snmp
+    name: "震旦打印机 运行时长"
+    unique_id: aurora_printer_uptime
+    host: 192.168.1.120
+    community: public
+    version: "2c"
+    baseoid: 1.3.6.1.2.1.1.3.0
+    value_template: "{{ (value | int(0) / 360000) | round(2) }}"
+    unit_of_measurement: "h"
+    scan_interval: 300

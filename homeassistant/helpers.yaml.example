@@ -1,0 +1,66 @@
+# Home Assistant Helpers Package Template / 辅助实体（Helpers）模板
+#
+# Required by `automations.yaml` and the Home Atlas lighting panel
+# (countdown timer, daily on/off schedules, and night phone-idle auto-off).
+#
+# How to use / 使用方法:
+#   Option A: Create these helpers in HA UI (Settings -> Devices & Services -> Helpers).
+#   Option B: Copy this file to `/config/packages/home_atlas_helpers.yaml` and enable
+#             `homeassistant: { packages: !include_dir_named packages }` in `configuration.yaml`.
+
+input_boolean:
+  cw_night_phone_idle_auto_off:
+    name: "次卧灯 · 夜间手机静默自动关灯"
+    icon: mdi:weather-night
+  cw_lamp_1_sched_on_en:
+    name: "次卧灯泡 1 · 定时开灯开关"
+    icon: mdi:lightbulb-on-outline
+  cw_lamp_1_sched_off_en:
+    name: "次卧灯泡 1 · 定时关灯开关"
+    icon: mdi:lightbulb-off-outline
+  cw_lamp_2_sched_on_en:
+    name: "次卧灯泡 2 · 定时开灯开关"
+    icon: mdi:lightbulb-on-outline
+  cw_lamp_2_sched_off_en:
+    name: "次卧灯泡 2 · 定时关灯开关"
+    icon: mdi:lightbulb-off-outline
+
+input_datetime:
+  cw_lamp_1_sched_on_time:
+    name: "次卧灯泡 1 · 定时开灯时间"
+    has_date: false
+    has_time: true
+  cw_lamp_1_sched_off_time:
+    name: "次卧灯泡 1 · 定时关灯时间"
+    has_date: false
+    has_time: true
+  cw_lamp_2_sched_on_time:
+    name: "次卧灯泡 2 · 定时开灯时间"
+    has_date: false
+    has_time: true
+  cw_lamp_2_sched_off_time:
+    name: "次卧灯泡 2 · 定时关灯时间"
+    has_date: false
+    has_time: true
+
+input_select:
+  cw_lamp_1_countdown_action:
+    name: "次卧灯泡 1 · 倒计时动作"
+    options:
+      - turn_off
+      - turn_on
+    initial: turn_off
+  cw_lamp_2_countdown_action:
+    name: "次卧灯泡 2 · 倒计时动作"
+    options:
+      - turn_off
+      - turn_on
+    initial: turn_off
+
+timer:
+  cw_lamp_1_countdown:
+    name: "次卧灯泡 1 · 倒计时"
+    restore: true
+  cw_lamp_2_countdown:
+    name: "次卧灯泡 2 · 倒计时"
+    restore: true

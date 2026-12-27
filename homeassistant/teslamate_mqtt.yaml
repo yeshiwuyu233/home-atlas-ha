@@ -1,0 +1,248 @@
+sensor:
+  - name: "Model 3 电量"
+    unique_id: model3_battery
+    default_entity_id: sensor.model3_battery
+    state_topic: "teslamate/cars/1/battery_level"
+    unit_of_measurement: "%"
+    device_class: battery
+    icon: mdi:battery
+
+  - name: "Model 3 续航"
+    unique_id: model3_range
+    default_entity_id: sensor.model3_range
+    state_topic: "teslamate/cars/1/rated_battery_range_km"
+    unit_of_measurement: "km"
+    device_class: distance
+    icon: mdi:map-marker-distance
+
+  - name: "Model 3 充电功率"
+    unique_id: model3_charger_power
+    default_entity_id: sensor.model3_charger_power
+    state_topic: "teslamate/cars/1/charger_power"
+    unit_of_measurement: "kW"
+    device_class: power
+    icon: mdi:lightning-bolt
+
+  - name: "Model 3 充电上限"
+    unique_id: model3_charge_limit
+    default_entity_id: sensor.model3_charge_limit
+    state_topic: "teslamate/cars/1/charge_limit_soc"
+    unit_of_measurement: "%"
+    icon: mdi:battery-charging-80
+
+  - name: "Model 3 充电电流"
+    unique_id: model3_charging_amps
+    default_entity_id: sensor.model3_charging_amps
+    state_topic: "teslamate/cars/1/charge_current_request"
+    unit_of_measurement: "A"
+    device_class: current
+    icon: mdi:current-ac
+
+  - name: "Model 3 总里程"
+    unique_id: model3_odometer
+    default_entity_id: sensor.model3_odometer
+    state_topic: "teslamate/cars/1/odometer"
+    unit_of_measurement: "km"
+    device_class: distance
+    icon: mdi:counter
+
+  - name: "Model 3 车外温度"
+    unique_id: model3_temperature_outside
+    default_entity_id: sensor.model3_temperature_outside
+    state_topic: "teslamate/cars/1/outside_temp"
+    unit_of_measurement: "°C"
+    device_class: temperature
+
+  - name: "Model 3 车内温度"
+    unique_id: model3_temperature_inside
+    default_entity_id: sensor.model3_temperature_inside
+    state_topic: "teslamate/cars/1/inside_temp"
+    unit_of_measurement: "°C"
+    device_class: temperature
+
+  - name: "Model 3 左前胎压"
+    unique_id: model3_tpms_front_left
+    default_entity_id: sensor.model3_tpms_front_left
+    state_topic: "teslamate/cars/1/tpms_pressure_fl"
+    unit_of_measurement: "bar"
+    device_class: pressure
+    icon: mdi:car-tire-alert
+
+  - name: "Model 3 右前胎压"
+    unique_id: model3_tpms_front_right
+    default_entity_id: sensor.model3_tpms_front_right
+    state_topic: "teslamate/cars/1/tpms_pressure_fr"
+    unit_of_measurement: "bar"
+    device_class: pressure
+    icon: mdi:car-tire-alert
+
+  - name: "Model 3 左后胎压"
+    unique_id: model3_tpms_rear_left
+    default_entity_id: sensor.model3_tpms_rear_left
+    state_topic: "teslamate/cars/1/tpms_pressure_rl"
+    unit_of_measurement: "bar"
+    device_class: pressure
+    icon: mdi:car-tire-alert
+
+  - name: "Model 3 右后胎压"
+    unique_id: model3_tpms_rear_right
+    default_entity_id: sensor.model3_tpms_rear_right
+    state_topic: "teslamate/cars/1/tpms_pressure_rr"
+    unit_of_measurement: "bar"
+    device_class: pressure
+    icon: mdi:car-tire-alert
+
+  - name: "Model 3 状态"
+    unique_id: model3_state
+    default_entity_id: sensor.model3_state
+    state_topic: "teslamate/cars/1/state"
+    icon: mdi:car-electric
+
+  - name: "Model 3 数据更新时间"
+    unique_id: model3_data_last_update_time
+    default_entity_id: sensor.model3_data_last_update_time
+    state_topic: "teslamate/cars/1/since"
+    device_class: timestamp
+
+  - name: "Model 3 位置围栏"
+    unique_id: model3_geofence
+    default_entity_id: sensor.model3_geofence
+    state_topic: "teslamate/cars/1/geofence"
+    icon: mdi:map-marker
+
+  - name: "Model 3 软件版本"
+    unique_id: model3_version
+    default_entity_id: sensor.model3_version
+    state_topic: "teslamate/cars/1/version"
+    icon: mdi:car-info
+
+  - name: "Model 3 车速"
+    unique_id: model3_speed
+    default_entity_id: sensor.model3_speed
+    state_topic: "teslamate/cars/1/speed"
+    unit_of_measurement: "km/h"
+    device_class: speed
+    icon: mdi:speedometer
+
+  - name: "Model 3 电机功率"
+    unique_id: model3_power
+    default_entity_id: sensor.model3_power
+    state_topic: "teslamate/cars/1/power"
+    unit_of_measurement: "kW"
+    device_class: power
+
+  - name: "Model 3 档位"
+    unique_id: model3_shift_state
+    default_entity_id: sensor.model3_shift_state
+    state_topic: "teslamate/cars/1/shift_state"
+    icon: mdi:car-shift-pattern
+
+  - name: "Model 3 可用电量"
+    unique_id: model3_usable_battery
+    default_entity_id: sensor.model3_usable_battery
+    state_topic: "teslamate/cars/1/usable_battery_level"
+    unit_of_measurement: "%"
+    device_class: battery
+
+  - name: "Model 3 充满剩余时间"
+    unique_id: model3_time_to_full_charge
+    default_entity_id: sensor.model3_time_to_full_charge
+    state_topic: "teslamate/cars/1/time_to_full_charge"
+    unit_of_measurement: "h"
+    icon: mdi:timer-sand
+
+  - name: "Model 3 本次已充入"
+    unique_id: model3_charge_energy_added
+    default_entity_id: sensor.model3_charge_energy_added
+    state_topic: "teslamate/cars/1/charge_energy_added"
+    unit_of_measurement: "kWh"
+    device_class: energy
+
+
+binary_sensor:
+  - name: "Model 3 车门"
+    unique_id: model3_doors
+    default_entity_id: binary_sensor.model3_doors
+    state_topic: "teslamate/cars/1/doors_open"
+    payload_on: "true"
+    payload_off: "false"
+    device_class: door
+
+  - name: "Model 3 车窗"
+    unique_id: model3_windows
+    default_entity_id: binary_sensor.model3_windows
+    state_topic: "teslamate/cars/1/windows_open"
+    payload_on: "true"
+    payload_off: "false"
+    device_class: window
+
+  - name: "Model 3 后备箱"
+    unique_id: model3_trunk
+    default_entity_id: binary_sensor.model3_trunk
+    state_topic: "teslamate/cars/1/trunk_open"
+    payload_on: "true"
+    payload_off: "false"
+    device_class: opening
+
+  - name: "Model 3 前备箱"
+    unique_id: model3_frunk
+    default_entity_id: binary_sensor.model3_frunk
+    state_topic: "teslamate/cars/1/frunk_open"
+    payload_on: "true"
+    payload_off: "false"
+    device_class: opening
+
+  - name: "Model 3 车门锁"
+    unique_id: model3_locked
+    default_entity_id: binary_sensor.model3_locked
+    state_topic: "teslamate/cars/1/locked"
+    payload_on: "false"
+    payload_off: "true"
+    device_class: lock
+
+  - name: "Model 3 哨兵模式"
+    unique_id: model3_sentry_mode
+    default_entity_id: binary_sensor.model3_sentry_mode
+    state_topic: "teslamate/cars/1/sentry_mode"
+    payload_on: "true"
+    payload_off: "false"
+    icon: mdi:shield-car
+
+  - name: "Model 3 插枪状态"
+    unique_id: model3_charger
+    default_entity_id: binary_sensor.model3_charger
+    state_topic: "teslamate/cars/1/plugged_in"
+    payload_on: "true"
+    payload_off: "false"
+    device_class: plug
+
+  - name: "Model 3 充电中"
+    unique_id: model3_charging
+    default_entity_id: binary_sensor.model3_charging
+    state_topic: "teslamate/cars/1/charging_state"
+    value_template: "{{ 'ON' if value == 'Charging' else 'OFF' }}"
+    device_class: battery_charging
+
+  - name: "Model 3 休眠"
+    unique_id: model3_asleep
+    default_entity_id: binary_sensor.model3_asleep
+    state_topic: "teslamate/cars/1/state"
+    value_template: "{{ 'ON' if value == 'asleep' else 'OFF' }}"
+
+  - name: "Model 3 空调"
+    unique_id: model3_climate
+    default_entity_id: binary_sensor.model3_climate
+    state_topic: "teslamate/cars/1/is_climate_on"
+    payload_on: "true"
+    payload_off: "false"
+    icon: mdi:air-conditioner
+
+
+device_tracker:
+  - name: "Model 3 定位"
+    unique_id: model3_location
+    default_entity_id: device_tracker.model3_location
+    state_topic: "teslamate/cars/1/geofence"
+    json_attributes_topic: "teslamate/cars/1/location"
+    source_type: gps
+    icon: mdi:car-electric
