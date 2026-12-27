@@ -2,11 +2,19 @@
 
 # Home Atlas · Home Assistant 全屋智能系统
 
-[English](README.md) | **简体中文**
+**基于 Home Assistant OS 的模块化全屋智能架构：零构建 3D 交互户型图、TeslaMate 驾驶舱、ESPHome 杜亚窗帘与 LocalTuya 稳定性补丁**
 
-*基于 Home Assistant OS 打造的实用型全屋智能架构：涵盖零构建 3D 交互户型图与动态光场前端、TeslaMate 车辆驾驶舱、ESPHome 杜亚窗帘固件、LocalTuya 5.2.3 彩灯稳定性补丁、路由器手机静默自动渐暗关灯、IPP/SNMP 打印机桥接与 Apple HomeKit 原生联动。*
+[English](README.md) · **简体中文**
 
-[快速开始](#快速开始) · [详细部署手册](docs/DEPLOYMENT.zh-CN.md) · [模块拆解与复用指南](docs/MODULES.zh-CN.md) · [English Docs](README.md)
+[![Platform](https://img.shields.io/badge/平台-Home_Assistant_OS-1B365D?style=flat-square)](#系统整体架构)
+[![Frontend](https://img.shields.io/badge/前端-零构建_ES_Modules-2A7B88?style=flat-square)](#可独立复用的-8-大模块)
+[![Hardware](https://img.shields.io/badge/硬件-ESPHome_%7C_LocalTuya_%7C_HomeKit-C8962E?style=flat-square)](#可独立复用的-8-大模块)
+[![Stack](https://img.shields.io/badge/技术栈-JavaScript_%2B_Python_%2B_YAML-3776AB?style=flat-square)](#目录结构)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+[界面一览](#界面实拍与效果图一览) · [系统架构](#系统整体架构) · [8 大模块](#可独立复用的-8-大模块) · [快速开始](#快速开始) · [常见问题](#常见问题faq)
+
+[详细部署手册](docs/DEPLOYMENT.zh-CN.md) · [模块拆解与复用指南](docs/MODULES.zh-CN.md) · [English Docs](README.md)
 
 </div>
 
@@ -156,6 +164,7 @@ flowchart LR
 home-atlas-ha/
 ├── README.md                                # 项目总览（英文）
 ├── README.zh-CN.md                          # 项目总览（简体中文）
+├── LICENSE                                  # MIT 开源协议
 ├── docs/
 │   ├── DEPLOYMENT.md                        # Step-by-step deployment guide (EN)
 │   ├── DEPLOYMENT.zh-CN.md                  # 完整部署步骤、实体替换表与排错手册（中文）
@@ -290,7 +299,8 @@ Home Assistant OS 默认容器不含 `psycopg2`，且手动 `pip install` 在每
 
 ---
 
-## 致谢与第三方许可说明
+## 致谢与开源协议
 
-- `homeassistant/www/home-atlas/vehicle/tesla-layers/` 中的车辆图层素材保留了原上游开源许可，详见 [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE)。
-- 本项目构建于 [Home Assistant](https://www.home-assistant.io/)、[ESPHome](https://esphome.io/)、[TeslaMate](https://github.com/teslamate-org/teslamate)、[LocalTuya](https://github.com/rospogrigio/localtuya) 与 [frp](https://github.com/fatedier/frp) 生态之上。
+- **开源协议：** 本仓库原创配置模板、脚本、自研组件与前端模块遵循 [MIT License](LICENSE)。
+- **第三方素材：** `homeassistant/www/home-atlas/vehicle/tesla-layers/` 中的车辆图层素材保留原上游开源许可，详见 [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE)。
+- **开源生态：** 本项目构建于 [Home Assistant](https://www.home-assistant.io/)、[ESPHome](https://esphome.io/)、[TeslaMate](https://github.com/teslamate-org/teslamate)、[LocalTuya](https://github.com/rospogrigio/localtuya) 与 [frp](https://github.com/fatedier/frp) 生态之上。

@@ -2,11 +2,19 @@
 
 # Home Atlas · Home Assistant Smart Home System
 
-**English** | [简体中文](README.zh-CN.md)
+**A Modular Home Assistant OS Architecture with a Zero-Build 3D Interactive Floorplan, TeslaMate Cockpit, ESPHome Curtains & LocalTuya Stability Patches**
 
-*A production Home Assistant OS smart-home architecture featuring a zero-build 3D interactive floorplan UI, TeslaMate cockpit, ESPHome Dooya curtain controllers, LocalTuya 5.2.3 stability patches, router-based phone-idle lighting automation, IPP/SNMP printer bridge, and Apple HomeKit integration.*
+**English** · [简体中文](README.zh-CN.md)
 
-[Quick Start](#quick-start) · [Deployment Guide](docs/DEPLOYMENT.md) · [Module Reuse Guide](docs/MODULES.md) · [中文文档](README.zh-CN.md)
+[![Platform](https://img.shields.io/badge/Platform-Home_Assistant_OS-1B365D?style=flat-square)](#system-architecture)
+[![Frontend](https://img.shields.io/badge/UI-Zero--Build_ES_Modules-2A7B88?style=flat-square)](#reusable-modules-matrix)
+[![Hardware](https://img.shields.io/badge/Hardware-ESPHome_%7C_LocalTuya_%7C_HomeKit-C8962E?style=flat-square)](#reusable-modules-matrix)
+[![Stack](https://img.shields.io/badge/Stack-JavaScript_%2B_Python_%2B_YAML-3776AB?style=flat-square)](#repository-structure)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+[Screenshots](#screenshots--renders-showcase) · [Architecture](#system-architecture) · [Reusable Modules](#reusable-modules-matrix) · [Quick Start](#quick-start) · [FAQ](#frequently-asked-questions)
+
+[Deployment Guide](docs/DEPLOYMENT.md) · [Module Reuse Guide](docs/MODULES.md) · [中文部署与模块文档](README.zh-CN.md)
 
 </div>
 
@@ -156,6 +164,7 @@ Every module below can be adopted independently. Click any module to jump to its
 home-atlas-ha/
 ├── README.md                                # Project overview (English)
 ├── README.zh-CN.md                          # Project overview (Simplified Chinese)
+├── LICENSE                                  # MIT License
 ├── docs/
 │   ├── DEPLOYMENT.md                        # Step-by-step setup & entity adaptation guide (EN)
 │   ├── DEPLOYMENT.zh-CN.md                  # 完整部署与实体替换手册 (中文)
@@ -290,7 +299,8 @@ Home Assistant OS containers do not ship `psycopg2` by default, and `pip install
 
 ---
 
-## Attribution & Third-Party Notices
+## Attribution & License
 
-- Tesla vehicle layer graphics in `homeassistant/www/home-atlas/vehicle/tesla-layers/` retain their original upstream license — see [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE).
-- Built on top of [Home Assistant](https://www.home-assistant.io/), [ESPHome](https://esphome.io/), [TeslaMate](https://github.com/teslamate-org/teslamate), [LocalTuya](https://github.com/rospogrigio/localtuya), and [frp](https://github.com/fatedier/frp).
+- **License:** Original configuration templates, scripts, custom components, and frontend modules in this repository are released under the [MIT License](LICENSE).
+- **Third-Party Assets:** Tesla vehicle layer graphics in `homeassistant/www/home-atlas/vehicle/tesla-layers/` retain their original upstream license — see [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE).
+- **Ecosystem:** Built on top of [Home Assistant](https://www.home-assistant.io/), [ESPHome](https://esphome.io/), [TeslaMate](https://github.com/teslamate-org/teslamate), [LocalTuya](https://github.com/rospogrigio/localtuya), and [frp](https://github.com/fatedier/frp).
