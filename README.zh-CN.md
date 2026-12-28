@@ -10,7 +10,7 @@
 [![Frontend](https://img.shields.io/badge/前端-零构建_ES_Modules-2A7B88?style=flat-square)](#可独立复用的-8-大模块)
 [![Hardware](https://img.shields.io/badge/硬件-ESPHome_%7C_LocalTuya_%7C_HomeKit-C8962E?style=flat-square)](#可独立复用的-8-大模块)
 [![Stack](https://img.shields.io/badge/技术栈-JavaScript_%2B_Python_%2B_YAML-3776AB?style=flat-square)](#目录结构)
-[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/许可-MIT_%2F_GPL--3.0_%28按路径区分%29-64748B?style=flat-square)](#致谢与开源协议)
 
 [界面一览](#界面实拍与效果图一览) · [系统架构](#系统整体架构) · [8 大模块](#可独立复用的-8-大模块) · [快速开始](#快速开始) · [常见问题](#常见问题faq)
 
@@ -301,6 +301,12 @@ Home Assistant OS 默认容器不含 `psycopg2`，且手动 `pip install` 在每
 
 ## 致谢与开源协议
 
-- **开源协议：** 本仓库原创配置模板、脚本、自研组件与前端模块遵循 [MIT License](LICENSE)。
-- **第三方素材：** `homeassistant/www/home-atlas/vehicle/tesla-layers/` 中的车辆图层素材保留原上游开源许可，详见 [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE)。
+为尊重上游强著佐权条款，本仓库采用**按路径区分的开源许可**：
+
+| 适用范围 / 路径 | 许可证 | 说明 |
+| :--- | :--- | :--- |
+| 原创 YAML 配置模板、Python 脚本、自研组件（`atlas_vehicle_archive`、`aurora_printer`）、ESPHome 配置、FRP 保活脚本及原创前端 ES 模块 | **[MIT License](LICENSE)** | 根目录 `LICENSE` 仅适用于本仓库上述原创文件。 |
+| [`homeassistant/www/home-atlas/vehicle/tesla-layers/`](homeassistant/www/home-atlas/vehicle/tesla-layers/) | **[GNU GPL v3](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE)** | 第三方 Tesla 车辆图层素材（由前端作为独立 PNG 加载），保留原上游 GPL-3.0 许可。 |
+| [`patches/localtuya-5.2.3-fixes.patch`](patches/localtuya-5.2.3-fixes.patch) | **GNU GPL v3** *（沿用上游）* | 针对上游 [LocalTuya](https://github.com/rospogrigio/localtuya) `5.2.3`（`light.py`、`common.py`、`pytuya/__init__.py`）的补丁，包含上游源码上下文，按 LocalTuya 上游 GPL-3.0 条款分发。 |
+
 - **开源生态：** 本项目构建于 [Home Assistant](https://www.home-assistant.io/)、[ESPHome](https://esphome.io/)、[TeslaMate](https://github.com/teslamate-org/teslamate)、[LocalTuya](https://github.com/rospogrigio/localtuya) 与 [frp](https://github.com/fatedier/frp) 生态之上。

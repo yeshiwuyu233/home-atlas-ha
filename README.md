@@ -10,7 +10,7 @@
 [![Frontend](https://img.shields.io/badge/UI-Zero--Build_ES_Modules-2A7B88?style=flat-square)](#reusable-modules-matrix)
 [![Hardware](https://img.shields.io/badge/Hardware-ESPHome_%7C_LocalTuya_%7C_HomeKit-C8962E?style=flat-square)](#reusable-modules-matrix)
 [![Stack](https://img.shields.io/badge/Stack-JavaScript_%2B_Python_%2B_YAML-3776AB?style=flat-square)](#repository-structure)
-[![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT_%2F_GPL--3.0_%28Path--Scoped%29-64748B?style=flat-square)](#attribution--license)
 
 [Screenshots](#screenshots--renders-showcase) · [Architecture](#system-architecture) · [Reusable Modules](#reusable-modules-matrix) · [Quick Start](#quick-start) · [FAQ](#frequently-asked-questions)
 
@@ -301,6 +301,12 @@ Home Assistant OS containers do not ship `psycopg2` by default, and `pip install
 
 ## Attribution & License
 
-- **License:** Original configuration templates, scripts, custom components, and frontend modules in this repository are released under the [MIT License](LICENSE).
-- **Third-Party Assets:** Tesla vehicle layer graphics in `homeassistant/www/home-atlas/vehicle/tesla-layers/` retain their original upstream license — see [`tesla-layers/LICENSE`](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE).
+Licensing in this repository is **path-scoped** to respect upstream copyleft terms:
+
+| Scope / Path | License | Notes |
+| :--- | :--- | :--- |
+| Original YAML configs, Python scripts, custom components (`atlas_vehicle_archive`, `aurora_printer`), ESPHome configs, FRP watchdog, and original frontend ES modules | **[MIT License](LICENSE)** | Original work by Chenhao Xi; root `LICENSE` applies to these original files only. |
+| [`homeassistant/www/home-atlas/vehicle/tesla-layers/`](homeassistant/www/home-atlas/vehicle/tesla-layers/) | **[GNU GPL v3](homeassistant/www/home-atlas/vehicle/tesla-layers/LICENSE)** | Third-party Tesla vehicle layer graphics loaded as standalone PNG assets; retains its upstream GPL-3.0 license. |
+| [`patches/localtuya-5.2.3-fixes.patch`](patches/localtuya-5.2.3-fixes.patch) | **GNU GPL v3** *(upstream)* | Unified diff against upstream [LocalTuya](https://github.com/rospogrigio/localtuya) `5.2.3` (`light.py`, `common.py`, `pytuya/__init__.py`); contains upstream source context and is distributed under LocalTuya's GPL-3.0 terms. |
+
 - **Ecosystem:** Built on top of [Home Assistant](https://www.home-assistant.io/), [ESPHome](https://esphome.io/), [TeslaMate](https://github.com/teslamate-org/teslamate), [LocalTuya](https://github.com/rospogrigio/localtuya), and [frp](https://github.com/fatedier/frp).
